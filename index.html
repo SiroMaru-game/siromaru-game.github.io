@@ -245,14 +245,83 @@
     }
 
     .quick-nav a {
-      padding: 6px 12px;
-      background: white;
-      border: 1px solid #c9d8d8;
-      border-radius: 999px;
-      color: #315866;
-      font-size: .9rem;
+      position: relative;
+      display: inline-flex;
+      flex: 0 1 auto;
+      min-width: 0;
+      min-height: 42px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px 8px 14px;
+      background: #fff8dc;
+      border: 1px solid #e8d28a;
+      border-bottom: 3px solid #d5b95f;
+      border-radius: 4px 7px 6px 5px;
+      color: #5e542f;
+      font-size: .88rem;
       font-weight: 700;
+      line-height: 1.4;
       text-decoration: none;
+      box-shadow: 2px 3px 0 #d9e1dd;
+      transform: rotate(-.4deg);
+      transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+
+    .quick-nav a:nth-child(even) {
+      background: #edf5f2;
+      border-color: #c4d9d4;
+      border-bottom-color: #a9c4bd;
+      color: #315866;
+      transform: rotate(.4deg);
+    }
+
+    .quick-nav a::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 12px;
+      width: 28px;
+      height: 9px;
+      background: #e5a79a99;
+      border: 1px solid #d5918499;
+      border-radius: 2px;
+      transform: rotate(-3deg);
+    }
+
+    .quick-nav a::after {
+      content: "→";
+      flex: 0 0 auto;
+      color: #a65d4e;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .quick-nav a:nth-child(even)::after {
+      color: #347d91;
+    }
+
+    .quick-nav a:hover {
+      background: #fff2bd;
+      transform: translateY(-2px) rotate(0);
+      box-shadow: 2px 5px 0 #cbd6d2;
+    }
+
+    .quick-nav a:nth-child(even):hover {
+      background: #e1efeb;
+    }
+
+    .quick-nav a:focus-visible {
+      outline: 3px solid #347d91;
+      outline-offset: 3px;
+      box-shadow: 2px 3px 0 #d9e1dd;
+    }
+
+    .quick-nav a:active {
+      transform: translateY(1px) rotate(0);
+      border-bottom-width: 1px;
+      box-shadow: 1px 1px 0 #d9e1dd;
     }
 
     .section-title {
@@ -515,6 +584,12 @@
       font-size: .85rem;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .quick-nav a {
+        transition: none;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 12px 7px;
@@ -523,8 +598,6 @@
       .page {
         padding: 18px 10px;
         border-radius: 16px;
-
-        /* スマホでは赤い縦線を消し、横罫線だけ残す */
         background-image:
           repeating-linear-gradient(
             transparent 0 39px,
@@ -589,8 +662,14 @@
         text-align: center;
       }
 
+      .quick-nav {
+        gap: 8px;
+      }
+
       .quick-nav a {
-        font-size: .82rem;
+        min-height: 40px;
+        padding: 8px 10px 8px 12px;
+        font-size: .84rem;
       }
     }
 
@@ -973,9 +1052,6 @@
 
       <footer>しろまるの制作ノート</footer>
     </div>
-  </main>
-</body>
-</html>
   </main>
 </body>
 </html>
