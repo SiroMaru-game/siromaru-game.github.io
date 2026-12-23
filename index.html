@@ -600,6 +600,30 @@
     .tape-reels { font-size:.85rem; letter-spacing:.15em; color:#e2c58a; }
     .tape-player button { min-height:44px; padding:9px 12px; color:#fff4d0; background:linear-gradient(#76506f,#39233f); border:3px outset #d4b477; border-radius:5px; box-shadow:0 3px 0 #18101e; }
     .tape-player button:active:not(:disabled) { border-style:inset; transform:translateY(2px); box-shadow:0 1px 0 #18101e; }
+    /* カセットプレイヤーのレトロなボタン演出 */
+    .tape-player button {
+      cursor: pointer;
+      transition: transform .15s, filter .15s, box-shadow .15s, background .15s;
+    }
+    
+    .tape-player button:hover:not(:disabled) {
+      color: #fff36a;
+      background: linear-gradient(#a34b91, #582b70);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 0 #18101e, 0 0 12px #ff65c7;
+      filter: brightness(1.15);
+    }
+    
+    .tape-player button:active:not(:disabled) {
+      border-style: inset;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #18101e;
+    }
+    
+    .tape-player button:focus-visible {
+      outline: 3px solid #65fff0;
+      outline-offset: 3px;
+    }
     .tape-player button:disabled { opacity:.45; cursor:not-allowed; }
     .tape-note { margin:8px 0 0; color:#d0c3e9; text-align:center; font-size:.85rem; }
     @media(max-width:560px) { .nav { margin-top:32px; } .nav a { min-width:0; flex:1 1 calc(50% - 8px); padding:10px 6px; font-size:.78rem; } .tape-player { gap:6px; padding:9px 6px; } .tape-player button { min-height:42px; padding:8px; font-size:.78rem; } .tape-window { padding:8px 4px; } }
@@ -774,9 +798,7 @@
         <div class="tape-player" aria-label="カセットテープ風の音楽プレイヤー">
           <button class="tape-skip" id="previousTrack" type="button" aria-label="前の曲" disabled>◀◀</button>
           <div class="tape-window">
-            <span class="tape-side">SIDE A</span>
             <strong id="trackTitle">曲は準備中</strong>
-            <span class="tape-reels" aria-hidden="true">◉ ━━━━━ ◉</span>
           </div>
           <button class="tape-control" id="togglePlayback" type="button" disabled>▶ 再生</button>
           <button class="tape-skip" id="nextTrack" type="button" aria-label="次の曲" disabled>▶▶</button>
