@@ -615,6 +615,84 @@
     .tape-player.is-playing .tape-control { color:#fff36a; background:linear-gradient(#a34b91,#582b70); box-shadow:0 3px 0 #18101e,0 0 12px #ff65c7; }
     .tape-note { margin:8px 0 0; color:#d0c3e9; text-align:center; font-size:.85rem; }
     @media(max-width:560px) { .nav { margin-top:32px; } .nav a { min-width:0; flex:1 1 calc(50% - 8px); padding:10px 6px; font-size:.78rem; } .tape-player { gap:6px; padding:9px 6px; } .tape-player button { min-width:40px; min-height:42px; padding:8px; font-size:.95rem; } .tape-window { padding:8px 4px; } .tape-progress { max-width:100%; } }
+      /* 店内のお知らせ */
+    .notice-board {
+      position: relative;
+      margin: 32px 0 38px;
+      padding: 18px 22px 20px;
+      color: #fff5df;
+      background: linear-gradient(145deg, #211333, #11172e);
+      border: 2px solid #ff65c7;
+      border-radius: 5px;
+      box-shadow:
+        0 0 0 3px #ff65c733,
+        0 0 16px #ff4fc455,
+        6px 6px 0 #05030d;
+    }
+
+    .notice-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #ff65c7;
+    }
+
+    .notice-title {
+      margin: 0;
+      color: #65fff0;
+      font-size: 1rem;
+      font-weight: 1000;
+      letter-spacing: .12em;
+      text-shadow: 0 0 9px #35f5ed88;
+    }
+
+    .notice-date {
+      padding: 3px 9px;
+      color: #fff36a;
+      background: #302044;
+      border: 1px solid #ffe34f;
+      border-radius: 3px;
+      font-size: .76rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .notice-content {
+      padding-top: 13px;
+    }
+
+    .notice-content h3 {
+      margin: 0 0 5px;
+      color: #fff36a;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      line-height: 1.5;
+      text-shadow: 0 0 9px #ffe34f66;
+      overflow-wrap: anywhere;
+    }
+
+    .notice-content p {
+      margin: 0;
+      color: #e0d5f0;
+      font-size: .92rem;
+    }
+
+    @media (max-width: 560px) {
+      .notice-board {
+        margin: 25px 0 30px;
+        padding: 15px;
+      }
+
+      .notice-heading {
+        align-items: flex-start;
+      }
+
+      .notice-content p {
+        font-size: .88rem;
+      }
+    }
   </style>
 
 </head>
@@ -661,6 +739,16 @@
       <a href="#BGM">曲たち</a>
       <a href="#contact">連絡先</a>
     </nav>
+        <section class="notice-board" aria-label="お知らせ">
+      <div class="notice-heading">
+        <h2 class="notice-title">★ お知らせ ★</h2>
+        <span class="notice-date">12/23 更新</span>
+      </div>
+      <div class="notice-content">
+        <h3>バブルホールをリメイク中！</h3>
+        <p>近日中にここに並ぶかも……？</p>
+      </div>
+    </section>
     <section id="games">
       <div class="section-head">
         <div class="section-kicker">ゲーム一覧</div>
