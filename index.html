@@ -597,36 +597,24 @@
     .tape-window { display:flex; flex:1; min-width:0; flex-direction:column; align-items:center; gap:3px; padding:10px 8px; color:#fff1bc; background:#171323; border:3px inset #8b806f; border-radius:5px; text-align:center; text-shadow:0 0 8px #ffb52e; }
     .tape-side { font-size:.65rem; letter-spacing:.2em; color:#ff8dc9; }
     .tape-window strong { overflow-wrap:anywhere; font-size:clamp(.95rem,2.8vw,1.25rem); }
-    .tape-reels { font-size:.85rem; letter-spacing:.15em; color:#e2c58a; }
-    .tape-player button { min-height:44px; padding:9px 12px; color:#fff4d0; background:linear-gradient(#76506f,#39233f); border:3px outset #d4b477; border-radius:5px; box-shadow:0 3px 0 #18101e; }
+    .tape-progress { width:100%; max-width:340px; margin-top:5px; }
+    .tape-time { display:flex; justify-content:space-between; color:#e9d9ff; font:700 .7rem/1.2 monospace; text-shadow:none; }
+    .tape-seek { display:block; width:100%; height:18px; margin:5px 0 0; padding:0; appearance:none; -webkit-appearance:none; cursor:pointer; background:transparent; }
+    .tape-seek::-webkit-slider-runnable-track { height:6px; border:1px solid #d8b8d2; border-radius:99px; background:linear-gradient(to right,#ff65c7 0%,#ff65c7 var(--progress,0%),#5d536a var(--progress,0%),#5d536a 100%); }
+    .tape-seek::-moz-range-track { height:6px; border:1px solid #d8b8d2; border-radius:99px; background:#5d536a; }
+    .tape-seek::-moz-range-progress { height:6px; border-radius:99px; background:#ff65c7; }
+    .tape-seek::-webkit-slider-thumb { width:14px; height:14px; margin-top:-5px; appearance:none; -webkit-appearance:none; border:2px solid #fff0fa; border-radius:50%; background:#ff65c7; box-shadow:0 0 8px #ff65c7; }
+    .tape-seek::-moz-range-thumb { width:11px; height:11px; border:2px solid #fff0fa; border-radius:50%; background:#ff65c7; box-shadow:0 0 8px #ff65c7; }
+    .tape-seek:disabled { opacity:.4; cursor:not-allowed; }
+    .tape-player button { min-width:48px; min-height:44px; padding:9px 12px; color:#fff4d0; background:linear-gradient(#76506f,#39233f); border:3px outset #d4b477; border-radius:5px; box-shadow:0 3px 0 #18101e; font-size:1.15rem; }
+    .tape-player button:hover:not(:disabled) { color:#fff36a; background:linear-gradient(#a34b91,#582b70); transform:translateY(-3px); box-shadow:0 6px 0 #18101e,0 0 12px #ff65c7; filter:brightness(1.15); }
     .tape-player button:active:not(:disabled) { border-style:inset; transform:translateY(2px); box-shadow:0 1px 0 #18101e; }
-    /* カセットプレイヤーのレトロなボタン演出 */
-    .tape-player button {
-      cursor: pointer;
-      transition: transform .15s, filter .15s, box-shadow .15s, background .15s;
-    }
-    
-    .tape-player button:hover:not(:disabled) {
-      color: #fff36a;
-      background: linear-gradient(#a34b91, #582b70);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 0 #18101e, 0 0 12px #ff65c7;
-      filter: brightness(1.15);
-    }
-    
-    .tape-player button:active:not(:disabled) {
-      border-style: inset;
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #18101e;
-    }
-    
-    .tape-player button:focus-visible {
-      outline: 3px solid #65fff0;
-      outline-offset: 3px;
-    }
+    .tape-player button:focus-visible { outline:3px solid #65fff0; outline-offset:3px; }
     .tape-player button:disabled { opacity:.45; cursor:not-allowed; }
+    .tape-player.is-playing .tape-window { border-color:#ff65c7; box-shadow:inset 0 0 12px #ff65c755,0 0 10px #ff65c766; }
+    .tape-player.is-playing .tape-control { color:#fff36a; background:linear-gradient(#a34b91,#582b70); box-shadow:0 3px 0 #18101e,0 0 12px #ff65c7; }
     .tape-note { margin:8px 0 0; color:#d0c3e9; text-align:center; font-size:.85rem; }
-    @media(max-width:560px) { .nav { margin-top:32px; } .nav a { min-width:0; flex:1 1 calc(50% - 8px); padding:10px 6px; font-size:.78rem; } .tape-player { gap:6px; padding:9px 6px; } .tape-player button { min-height:42px; padding:8px; font-size:.78rem; } .tape-window { padding:8px 4px; } }
+    @media(max-width:560px) { .nav { margin-top:32px; } .nav a { min-width:0; flex:1 1 calc(50% - 8px); padding:10px 6px; font-size:.78rem; } .tape-player { gap:6px; padding:9px 6px; } .tape-player button { min-width:40px; min-height:42px; padding:8px; font-size:.95rem; } .tape-window { padding:8px 4px; } .tape-progress { max-width:100%; } }
   </style>
 
 </head>
@@ -799,8 +787,15 @@
           <button class="tape-skip" id="previousTrack" type="button" aria-label="前の曲" disabled>◀◀</button>
           <div class="tape-window">
             <strong id="trackTitle">曲は準備中</strong>
+            <div class="tape-progress">
+              <div class="tape-time">
+                <span id="currentTime">0:00</span>
+                <span id="trackDuration">0:00</span>
+              </div>
+              <input class="tape-seek" id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="曲の再生位置" disabled>
+            </div>
           </div>
-          <button class="tape-control" id="togglePlayback" type="button" disabled>▶ 再生</button>
+          <button class="tape-control" id="togglePlayback" type="button" aria-label="再生" disabled>▶</button>
           <button class="tape-skip" id="nextTrack" type="button" aria-label="次の曲" disabled>▶▶</button>
         </div>
         <p class="tape-note">再生ボタンを押すまで音は鳴りません。音量を確認してからどうぞ。</p>
@@ -838,20 +833,57 @@
     const playButton = document.getElementById('togglePlayback');
     const previousButton = document.getElementById('previousTrack');
     const nextButton = document.getElementById('nextTrack');
+    const tapePlayer = document.querySelector('.tape-player');
+    const seekBar = document.getElementById('seekBar');
+    const currentTimeLabel = document.getElementById('currentTime');
+    const durationLabel = document.getElementById('trackDuration');
     let tracks = [];
     let currentTrack = 0;
     let currentAudio = null;
 
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+      return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
+    }
+
+    function updateProgress() {
+      if (!currentAudio) {
+        currentTimeLabel.textContent = '0:00';
+        durationLabel.textContent = '0:00';
+        seekBar.value = 0;
+        seekBar.disabled = true;
+        seekBar.style.setProperty('--progress', '0%');
+        return;
+      }
+      const duration = currentAudio.duration;
+      const hasDuration = Number.isFinite(duration) && duration > 0;
+      const progress = hasDuration ? currentAudio.currentTime / duration : 0;
+      currentTimeLabel.textContent = formatTime(currentAudio.currentTime);
+      durationLabel.textContent = formatTime(duration);
+      seekBar.value = Math.round(progress * 1000);
+      seekBar.disabled = !hasDuration;
+      seekBar.style.setProperty('--progress', `${progress * 100}%`);
+    }
+
     function updatePlayer() {
       if (!tracks.length) {
         title.textContent = '曲は準備中';
-        playButton.textContent = '▶ 再生';
+        playButton.textContent = '▶';
+        playButton.setAttribute('aria-label', '再生');
+        tapePlayer.classList.remove('is-playing');
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
+        updateProgress();
         return;
       }
       title.textContent = tracks[currentTrack].title;
       [playButton, previousButton, nextButton].forEach(button => button.disabled = false);
-      playButton.textContent = currentAudio && !currentAudio.paused ? 'Ⅱ 一時停止' : '▶ 再生';
+      const isPlaying = currentAudio && !currentAudio.paused;
+      playButton.textContent = isPlaying ? 'Ⅱ' : '▶';
+      playButton.setAttribute('aria-label', isPlaying ? '一時停止' : '再生');
+      tapePlayer.classList.toggle('is-playing', Boolean(isPlaying));
+      updateProgress();
     }
 
     function selectTrack(index) {
@@ -861,13 +893,22 @@
         currentAudio.currentTime = 0;
       }
       currentTrack = (index + tracks.length) % tracks.length;
-      currentAudio = new Audio(`./BGM/${tracks[currentTrack].file}`);
-      currentAudio.preload = 'none';
+      currentAudio = new Audio(`./bgm/${tracks[currentTrack].file}`);
+      currentAudio.preload = 'metadata';
       currentAudio.addEventListener('play', updatePlayer);
       currentAudio.addEventListener('pause', updatePlayer);
+      currentAudio.addEventListener('loadedmetadata', updateProgress);
+      currentAudio.addEventListener('durationchange', updateProgress);
+      currentAudio.addEventListener('timeupdate', updateProgress);
       currentAudio.addEventListener('ended', () => selectTrack(currentTrack + 1));
       updatePlayer();
     }
+
+    seekBar.addEventListener('input', () => {
+      if (!currentAudio || !Number.isFinite(currentAudio.duration) || currentAudio.duration <= 0) return;
+      currentAudio.currentTime = (Number(seekBar.value) / 1000) * currentAudio.duration;
+      updateProgress();
+    });
 
     playButton.addEventListener('click', async () => {
       if (!currentAudio || !tracks.length) return;
@@ -895,7 +936,7 @@
       })
       .catch(error => {
         console.error(error);
-        title.textContent = '準備中の曲です';
+        title.textContent = '曲リストを読み込めません';
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
       });
   </script>
