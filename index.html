@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171326">
   <title>ヘンテコミニゲーム集</title>
-  <meta name="description" content="ヘンテコでブラウザですぐ遊べるオリジナルミニゲーム集。">
+  <meta name="description" content="ヘンテコなブラウザですぐ遊べるオリジナルミニゲーム集。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ヘンテコミニゲーム集">
-  <meta property="og:description" content="ヘンテコでブラウザですぐ遊べるオリジナルミニゲーム集。">
+  <meta property="og:description" content="ヘンテコなブラウザですぐ遊べるオリジナルミニゲーム集。">
   <meta property="og:url" content="https://siromaru-game.github.io/">
   <meta name="twitter:card" content="summary">
   <style>
@@ -619,7 +619,7 @@
     </header>
 
     <div class="intro-strip" aria-label="ゲームの特徴">
-      <strong>全部10分以内にクリアできる！</strong>
+      <strong>全部10分くらいでクリアできる！</strong>
     </div>
 
 
@@ -636,7 +636,7 @@
             <div class="meta">
               <span>弾避けアクション</span>
             </div>
-            <p>バブルな弾幕を避けて相手にアタック。画面いっぱいに広がる弾をくぐり抜けるアクションゲーム！</p>
+            <p>バブルな弾幕を避けきろう。画面いっぱいに広がる弾をくぐり抜けるアクションゲーム！</p>
             <a class="play" href="https://unityroom.com/games/bubble_hole" target="_blank" rel="noopener noreferrer">▶ 今すぐ遊ぶ！</a>
           </div>
         </div>
@@ -767,7 +767,7 @@
     <section id="bgm" class="bgm-section">
       <div class="section-head">
         <h2>曲たち</h2>
-        <p class="section-desc">全力で気ままに作った、ゲームに使ったＢＧＭなどです</p>
+        <p class="section-desc">全力で気ままに作りました。ゲームに使ったＢＧＭなどが入ってます。</p>
         
       </div>
       <div class="tape-area">
@@ -782,25 +782,7 @@
           <button class="tape-skip" id="nextTrack" type="button" aria-label="次の曲" disabled>▶▶</button>
         </div>
         <p class="tape-note">再生ボタンを押すまで音は鳴りません。音量を確認してからどうぞ。</p>
-        <div class="bgm-list" aria-label="試聴できる曲" hidden></div>
       </div>
-      <!--
-        ▼ 曲を追加するときは、上の .bgm-list の中に下の article をコピーして追加してください。
-        音源ファイルは bgm フォルダに入れ、src のファイル名を合わせます。
-        曲名・説明・音源ファイル名は自由に変更できます。
-
-        <article class="bgm-card">
-          <div class="bgm-index">SIDE A / 01</div>
-          <div class="bgm-info">
-            <h3>ここに曲名</h3>
-            <p>オリジナル曲／使用ゲーム名／アレンジ元など</p>
-          </div>
-          <audio controls preload="none" aria-label="ここに曲名を入力">
-            <source src="./bgm/ここに音源ファイル名.mp3" type="audio/mpeg">
-            お使いのブラウザは音声再生に対応していません。
-          </audio>
-        </article>
-      -->
     </section>
 
     <section class="profile-box creator-profile" id="about" aria-label="作者プロフィール">
@@ -816,7 +798,7 @@
       <div class="creator-copy">
         <div class="creator-kicker">このミニゲームたちを作った人</div>
         <h2 class="profile-name">しろまる</h2>
-        <p>Unityでちょっと変わってるゲームを作っています。<br>食欲と好奇心で生きています。</p>
+        <p>Unityでちょっと変わっってるかもしれないゲームを作っています。<br>食欲と好奇心で生きています。</p>
         <div class="profile-links" id="contact">
           <a href="https://x.com/shiroround" target="_blank" rel="noopener noreferrer">作者Ｘ</a>
         </div>
@@ -828,51 +810,72 @@
     </footer>
   </div>
   <script>
-    // 曲カードに音源を追加すると、カセットプレイヤーから選んで再生できます。
-    const tracks = [...document.querySelectorAll('.bgm-card')];
+    // songs.json を読み込み、カセットプレイヤーに曲を登録します。
+    // 曲の追加・変更は HTML ではなく songs.json を編集してください。
     const title = document.getElementById('trackTitle');
     const playButton = document.getElementById('togglePlayback');
     const previousButton = document.getElementById('previousTrack');
     const nextButton = document.getElementById('nextTrack');
+    let tracks = [];
     let currentTrack = 0;
+    let currentAudio = null;
 
-    function showTrack() {
+    function updatePlayer() {
       if (!tracks.length) {
         title.textContent = '曲は準備中';
+        playButton.textContent = '▶ 再生';
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
         return;
       }
-      const audio = tracks[currentTrack].querySelector('audio');
-      title.textContent = tracks[currentTrack].querySelector('h3')?.textContent || `曲 ${currentTrack + 1}`;
+      title.textContent = tracks[currentTrack].title;
       [playButton, previousButton, nextButton].forEach(button => button.disabled = false);
-      playButton.textContent = audio.paused ? '▶ 再生' : 'Ⅱ 一時停止';
+      playButton.textContent = currentAudio && !currentAudio.paused ? 'Ⅱ 一時停止' : '▶ 再生';
     }
+
     function selectTrack(index) {
-      tracks.forEach(card => card.querySelector('audio')?.pause());
+      if (!tracks.length) return;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
       currentTrack = (index + tracks.length) % tracks.length;
-      showTrack();
+      currentAudio = new Audio(`./bgm/${tracks[currentTrack].file}`);
+      currentAudio.preload = 'none';
+      currentAudio.addEventListener('play', updatePlayer);
+      currentAudio.addEventListener('pause', updatePlayer);
+      currentAudio.addEventListener('ended', () => selectTrack(currentTrack + 1));
+      updatePlayer();
     }
+
     playButton.addEventListener('click', async () => {
-      const audio = tracks[currentTrack]?.querySelector('audio');
-      if (!audio) return;
-      if (audio.paused) {
-        try { await audio.play(); } catch (error) { title.textContent = 'この曲を再生できません'; }
-      } else audio.pause();
-      showTrack();
+      if (!currentAudio || !tracks.length) return;
+      if (currentAudio.paused) {
+        try { await currentAudio.play(); }
+        catch (error) { title.textContent = 'この曲を再生できません'; }
+      } else {
+        currentAudio.pause();
+      }
+      updatePlayer();
     });
     previousButton.addEventListener('click', () => selectTrack(currentTrack - 1));
     nextButton.addEventListener('click', () => selectTrack(currentTrack + 1));
-    tracks.forEach(card => {
-      const audio = card.querySelector('audio');
-      audio?.addEventListener('play', () => {
-        tracks.forEach(other => { const player = other.querySelector('audio'); if (player && player !== audio) player.pause(); });
-        showTrack();
+
+    fetch('./songs.json')
+      .then(response => {
+        if (!response.ok) throw new Error('songs.json を読み込めません');
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data)) throw new Error('songs.json の形式が正しくありません');
+        tracks = data.filter(track => track && typeof track.title === 'string' && typeof track.file === 'string');
+        if (tracks.length) selectTrack(0);
+        else updatePlayer();
+      })
+      .catch(error => {
+        console.error(error);
+        title.textContent = '曲リストを読み込めません';
+        [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
       });
-      audio?.addEventListener('pause', showTrack);
-      audio?.addEventListener('ended', () => selectTrack(currentTrack + 1));
-    });
-    showTrack();
   </script>
 </body>
 </html>
-
