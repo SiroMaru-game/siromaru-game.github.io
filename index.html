@@ -1013,7 +1013,7 @@
       })
       .catch(error => {
         console.error(error);
-        title.textContent = '準備中の曲';
+        title.textContent = '準備中';
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
       });
   </script>
