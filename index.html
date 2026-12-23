@@ -893,7 +893,7 @@
         currentAudio.currentTime = 0;
       }
       currentTrack = (index + tracks.length) % tracks.length;
-      currentAudio = new Audio(`./bgm/${tracks[currentTrack].file}`);
+      currentAudio = new Audio(`./BGM/${tracks[currentTrack].file}`);
       currentAudio.preload = 'metadata';
       currentAudio.addEventListener('play', updatePlayer);
       currentAudio.addEventListener('pause', updatePlayer);
