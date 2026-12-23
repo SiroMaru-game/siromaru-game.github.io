@@ -839,7 +839,7 @@
         currentAudio.currentTime = 0;
       }
       currentTrack = (index + tracks.length) % tracks.length;
-      currentAudio = new Audio(`./bgm/${tracks[currentTrack].file}`);
+      currentAudio = new Audio(`./BGM/${tracks[currentTrack].file}`);
       currentAudio.preload = 'none';
       currentAudio.addEventListener('play', updatePlayer);
       currentAudio.addEventListener('pause', updatePlayer);
@@ -873,7 +873,7 @@
       })
       .catch(error => {
         console.error(error);
-        title.textContent = '曲リストを読み込めません';
+        title.textContent = '準備中の曲です';
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
       });
   </script>
