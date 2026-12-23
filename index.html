@@ -659,7 +659,6 @@
       <a href="#featured">今のおすすめ</a>
       <a href="#games">ゲーム一覧</a>
       <a href="#bgm">曲たち</a>
-      <a href="#about">この場所について</a>
       <a href="#contact">連絡先</a>
     </nav>
     <section id="games">
@@ -803,7 +802,6 @@
     </section>
 
     <section class="profile-box creator-profile" id="about" aria-label="作者プロフィール">
-      <div class="creator-icon" role="img" aria-label="しろまるのアイコン">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="54" fill="#fff7df" stroke="#ff65c7" stroke-width="5"/>
           <path d="M25 38 Q15 12 43 25 Q60 12 77 25 Q105 12 95 43 Q108 75 85 91 Q60 111 35 91 Q12 72 25 38Z" fill="#fff" stroke="#342044" stroke-width="4" stroke-linejoin="round"/>
@@ -936,7 +934,7 @@
       })
       .catch(error => {
         console.error(error);
-        title.textContent = '曲リストを読み込めません';
+        title.textContent = '準備中の曲';
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
       });
   </script>
