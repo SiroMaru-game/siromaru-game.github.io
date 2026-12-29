@@ -2,53 +2,66 @@
   {
     "title": "① サワークリーム濃い目",
     "file": "サワークリーム濃い目.mp3"
+    "game": "シロクシーロ"
   },
   {
     "title": "② しょぼいラスボス",
     "file": "しょぼいラスボス.mp3"
+    "game": "SPACE BALL"
   },
   {
     "title": "③ BBB",
     "file": "BBB.mp3"
+    "game":"ORIGINAL TRACK" 
   },
   {
     "title": "④ 幕開けクリア",
     "file": "幕開けクリア.mp3"
+    "game": "Bubble Hole（原作）" 
   },
   {
     "title": "⑤ 小走りする体力がない",
     "file": "小走りする体力がない.mp3"
+    "game": "sky HIT" 
   },
   {
     "title": "⑥ さんにーいち",
     "file": "さんにーいち.mp3"
+    "game": "SPACE BALL" 
   },
   {
     "title": "⑦ 10秒ポリゴンクッキング",
     "file": "10秒ポリゴンクッキング.mp3"
+    "game": "Bubble Hole:RE" 
   },
   {
     "title": "⑧ ピコピコ小規模爆破",
     "file": "ピコピコ小規模爆破.mp3"
+    "game": "Bubble Hole（原作）" 
   },
   {
     "title": "⑨ トマトなのか、ワルツなのか",
     "file": "トマトなのか、ワルツなのか.mp3"
+    "game": "労うトマト" 
   },
   {
     "title": "⑩ 水飲み酒場",
     "file": "水飲み酒場.mp3"
+    "game":"ORIGINAL TRACK" 
   },
   {
     "title": "⑪ わんわん四足歩行",
     "file": "わんわん四足歩行.mp3"
+    "game": "Bubble Hole:RE" 
   },
   {
     "title": "⑫ 6時5分に起こして",
     "file": "6時5分に起こして.mp3"
+    "game": "Change Your Ranking" 
   },
   {
     "title": "⑬ 片側シーソー",
     "file": "片側シーソー.mp3"
+    "game": "ORIGINAL TRACK" 
   }
 ]
