@@ -764,6 +764,16 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* スマホのみタイトルを改行 */
+.mobile-break {
+  display: none;
+}
+@media (max-width: 560px) {
+  .mobile-break {
+    display: initial;
+  }
+}
 </style>
 </head>
 <body>
@@ -774,7 +784,7 @@
 
     <header class="hero">
       <div class="hero-copy">
-        <h1><span class="accent">ヘンテコミニゲーム集</span></h1>
+        <h1><span class="accent">ヘンテコ<br class="mobile-break">ミニゲーム集</span></h1>
       </div>
     </header>
 
