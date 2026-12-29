@@ -1071,7 +1071,7 @@
       document.getElementById('trackGame').textContent =
         tracks[currentTrack].game
           ? `GAME：${tracks[currentTrack].game}`
-          : '';
+          : 'ORIGINAL TRACK';
       [playButton, previousButton, nextButton].forEach(button => button.disabled = false);
       const isPlaying = currentAudio && !currentAudio.paused;
       playButton.textContent = isPlaying ? 'Ⅱ' : '▶';
