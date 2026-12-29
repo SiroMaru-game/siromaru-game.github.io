@@ -714,6 +714,56 @@
   letter-spacing: .08em;
   line-height: 1.5;
 }
+
+/* BGMプレイヤーの曲番号・使用ゲーム・曲一覧 */
+.track-number {
+  color: #65fff0;
+  font-size: .72rem;
+  font-weight: bold;
+  letter-spacing: .15em;
+}
+.track-game {
+  color: #c6bdd8;
+  font-size: .75rem;
+  margin: 3px 0 6px;
+}
+.track-list {
+  margin: 18px auto;
+  max-width: 850px;
+  padding: 12px 16px;
+  border: 1px solid #ff65c7;
+  border-radius: 8px;
+  background: #19152b;
+}
+.track-list summary {
+  color: #65fff0;
+  font-weight: bold;
+  cursor: pointer;
+}
+#trackList {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.track-list-button {
+  padding: 10px 14px;
+  text-align: left;
+  color: #fff36a;
+  background: #302044;
+  border: 1px solid #63517c;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+.track-list-button:hover,
+.track-list-button:focus-visible {
+  border-color: #65fff0;
+  background: #40305b;
+}
+.tape-window {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 </style>
 </head>
 <body>
@@ -892,7 +942,7 @@
 
     <section id="BGM" class="bgm-section">
       <div class="section-head">
-        <h2>全13曲</h2>
+        <h2>ヘンテコBGMプレイヤー</h2>
         <p class="section-desc">全力で気ままに作りました。ゲームに使ったＢＧＭなどが入ってます。</p>
         
       </div>
@@ -900,7 +950,9 @@
         <div class="tape-player" aria-label="カセットテープ風の音楽プレイヤー">
           <button class="tape-skip" id="previousTrack" type="button" aria-label="前の曲" disabled>◀◀</button>
           <div class="tape-window">
+            <div class="track-number" id="trackNumber">TRACK -- / --</div>
             <strong id="trackTitle">曲は準備中</strong>
+            <div class="track-game" id="trackGame"></div>
             <div class="tape-progress">
               <div class="tape-time">
                 <span id="currentTime">0:00</span>
@@ -914,6 +966,10 @@
         </div>
         <p class="tape-note">再生ボタンを押すまで音は鳴りません。音量を確認してからどうぞ。</p>
       </div>
+      <details class="track-list">
+      <summary>♫ TRACK LIST ／ 曲一覧</summary>
+      <div id="trackList"></div>
+    </details>
     </section>
 
    <section class="profile-box creator-profile" id="about" aria-label="作者プロフィール">
@@ -971,7 +1027,33 @@
       seekBar.disabled = !hasDuration;
       seekBar.style.setProperty('--progress', `${progress * 100}%`);
     }
-
+    function buildTrackList() {
+      const list = document.getElementById('trackList');
+      list.replaceChildren();
+    
+      tracks.forEach((track, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'track-list-button';
+    
+        const number = String(index + 1).padStart(2, '0');
+        button.textContent = `${number}  ${track.title}`;
+    
+        button.addEventListener('click', async () => {
+          selectTrack(index);
+    
+          try {
+            await currentAudio.play();
+          } catch (error) {
+            console.error('再生できませんでした', error);
+          }
+    
+          updatePlayer();
+        });
+    
+        list.appendChild(button);
+      });
+    }
     function updatePlayer() {
       if (!tracks.length) {
         title.textContent = '曲は準備中';
@@ -983,6 +1065,13 @@
         return;
       }
       title.textContent = tracks[currentTrack].title;
+      document.getElementById('trackNumber').textContent =
+        `TRACK ${String(currentTrack + 1).padStart(2, '0')} / ${tracks.length}`;
+      
+      document.getElementById('trackGame').textContent =
+        tracks[currentTrack].game
+          ? `GAME：${tracks[currentTrack].game}`
+          : '';
       [playButton, previousButton, nextButton].forEach(button => button.disabled = false);
       const isPlaying = currentAudio && !currentAudio.paused;
       playButton.textContent = isPlaying ? 'Ⅱ' : '▶';
@@ -1036,6 +1125,7 @@
       .then(data => {
         if (!Array.isArray(data)) throw new Error('songs.json の形式が正しくありません');
         tracks = data.filter(track => track && typeof track.title === 'string' && typeof track.file === 'string');
+        buildTrackList();
         if (tracks.length) selectTrack(0);
         else updatePlayer();
       })
