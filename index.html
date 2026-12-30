@@ -774,6 +774,78 @@
     display: initial;
   }
 }
+
+
+/* 2Dサイトをめくって、ひみつのゲームセンターへ */
+#page-peel-corner {
+  position: fixed;
+  z-index: 9999;
+  right: 0;
+  bottom: 0;
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(-3px -3px 5px #17132655);
+}
+#page-peel-corner::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 92px 92px;
+  border-color: transparent transparent #ff5aa8 transparent;
+  transition: border-width .2s ease, filter .2s ease;
+}
+#page-peel-corner::after {
+  content: "めくる";
+  position: absolute;
+  right: 7px;
+  bottom: 12px;
+  color: #292044;
+  font-size: 12px;
+  font-weight: 1000;
+  letter-spacing: .04em;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  text-shadow: 0 1px #fff4c8;
+}
+#page-peel-corner:hover::before,
+#page-peel-corner:focus-visible::before {
+  border-width: 0 0 118px 118px;
+  filter: brightness(1.18);
+}
+#page-peel-corner:active { cursor: grabbing; }
+#page-peel-corner:focus-visible { outline: 3px solid #292044; outline-offset: -5px; }
+body.is-peeling .wrap {
+  transform-origin: right bottom;
+  transition: transform .08s linear, opacity .08s linear, filter .08s linear;
+  transform: perspective(1100px) rotateY(var(--peel-y, 0deg)) rotateX(var(--peel-x, 0deg)) scale(var(--peel-scale, 1));
+  opacity: var(--peel-opacity, 1);
+  filter: brightness(var(--peel-brightness, 1));
+}
+body.peel-complete .wrap {
+  transition: transform .65s cubic-bezier(.65,0,.9,.3), opacity .55s ease, filter .55s ease;
+  transform: perspective(1100px) rotateY(-48deg) rotateX(12deg) translate(-14vw,-5vh) scale(.72);
+  opacity: 0;
+  filter: brightness(.45);
+}
+@media (max-width: 560px) {
+  #page-peel-corner { width: 76px; height: 76px; }
+  #page-peel-corner::before { border-width: 0 0 76px 76px; }
+  #page-peel-corner::after { right: 5px; bottom: 9px; font-size: 11px; }
+  #page-peel-corner:hover::before { border-width: 0 0 92px 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-peeling .wrap, body.peel-complete .wrap { transition-duration: .01ms; }
+}
+
 </style>
 </head>
 <body>
@@ -1149,5 +1221,79 @@
         [playButton, previousButton, nextButton].forEach(button => button.disabled = true);
       });
   </script>
+
+
+  <button id="page-peel-corner" type="button" aria-label="ページをめくって、ひみつのゲームセンターへ"></button>
+  <script>
+    (() => {
+      const corner = document.getElementById('page-peel-corner');
+      const page = document.querySelector('.wrap');
+      if (!corner || !page) return;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let progress = 0;
+      let pointerId = null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function paint(value) {
+        progress = Math.max(0, Math.min(1, value));
+        document.body.classList.add('is-peeling');
+        page.style.setProperty('--peel-y', `${-progress * 24}deg`);
+        page.style.setProperty('--peel-x', `${progress * 7}deg`);
+        page.style.setProperty('--peel-scale', `${1 - progress * .13}`);
+        page.style.setProperty('--peel-opacity', `${1 - progress * .32}`);
+        page.style.setProperty('--peel-brightness', `${1 - progress * .25}`);
+        corner.style.transform = `translate(${-progress * 38}px, ${progress * 38}px) rotate(${-progress * 18}deg)`;
+      }
+      function finish() {
+        dragging = false;
+        document.body.classList.remove('is-peeling');
+        if (progress >= .34) {
+          document.body.classList.add('peel-complete');
+          corner.disabled = true;
+          window.setTimeout(() => { window.location.href = './arcade/'; }, reduceMotion ? 20 : 560);
+        } else {
+          page.style.removeProperty('--peel-y');
+          page.style.removeProperty('--peel-x');
+          page.style.removeProperty('--peel-scale');
+          page.style.removeProperty('--peel-opacity');
+          page.style.removeProperty('--peel-brightness');
+          corner.style.transform = '';
+          progress = 0;
+        }
+      }
+      corner.addEventListener('pointerdown', event => {
+        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        dragging = true;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startY = event.clientY;
+        progress = 0;
+        corner.setPointerCapture(pointerId);
+        event.preventDefault();
+      });
+      corner.addEventListener('pointermove', event => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        // Drag the folded corner diagonally toward the center of the page.
+        const dx = Math.max(0, startX - event.clientX);
+        const dy = Math.max(0, startY - event.clientY);
+        const distance = Math.max(dx, dy * .9);
+        paint(distance / Math.min(innerWidth, innerHeight) * 2.15);
+      });
+      corner.addEventListener('pointerup', event => {
+        if (dragging && event.pointerId === pointerId) finish();
+      });
+      corner.addEventListener('pointercancel', () => { if (dragging) finish(); });
+      corner.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          paint(.4);
+          finish();
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
