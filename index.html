@@ -523,7 +523,7 @@
     .profile-box h2,.profile-box .profile-name { color:#fff36a; }
     .profile-box p { color:#d0c3e9; }
     .profile-links a { color:#65fff0; background:#17102d; border:1px solid #35f5ed; border-radius:3px; box-shadow:none; }
-    footer { color:#d0c3e9; border-color:#ff65c7; }
+    footer { position:relative; color:#d0c3e9; border-color:#ff65c7; padding-bottom:78px; }
     .footer-title { color:#65fff0; text-shadow:0 0 8px #35f5ed; }
     .jukebox-shell { background:linear-gradient(145deg,#24143e,#10243c); border:3px solid #ff65c7; border-radius:5px; box-shadow:0 0 18px #ff4fc455,7px 7px 0 #05030d; }
     .jukebox-top,.jukebox-message,.bgm-card,.bgm-empty { color:#fff; background:#17102d; border:1px solid #35f5ed; border-radius:4px; }
@@ -776,39 +776,30 @@
 }
 
 
-/* フッター右下のドット絵階段 */
-footer {
-  position: relative;
-  min-height: 58px;
-  padding-right: 58px;
-}
-#arcade-stairs {
-  position: absolute;
-  right: 2px;
-  bottom: 10px;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  padding: 3px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  image-rendering: pixelated;
-  transition: transform .16s steps(2, end), filter .16s ease;
-}
-#arcade-stairs:hover,
-#arcade-stairs:focus-visible {
-  transform: translateY(-4px);
-  filter: drop-shadow(0 0 5px #65fff0);
-}
-#arcade-stairs:focus-visible { outline: 2px dashed #fff36a; outline-offset: 2px; }
-#arcade-stairs svg { display: block; width: 34px; height: 34px; shape-rendering: crispEdges; }
-@media (max-width: 560px) {
-  footer { padding-right: 48px; }
-  #arcade-stairs { right: 0; bottom: 8px; width: 38px; height: 38px; }
-  #arcade-stairs svg { width: 31px; height: 31px; }
-}
+/* フッター右下：オリジナルゲームカセット型の隠し入口 */
+#page-peel-corner{position:absolute;right:max(12px,calc((100vw - 1120px)/2));bottom:9px;width:39px;height:32px;padding:0;border:2px solid #a98bff;border-radius:5px 5px 3px 3px;background:linear-gradient(145deg,#ff70b7 0%,#a98bff 55%,#72f1e8 100%);box-shadow:inset 0 0 0 2px #302039,2px 3px 0 #090711;cursor:pointer;z-index:5;opacity:.78;transition:transform .15s,filter .15s,opacity .15s}
+#page-peel-corner::before{content:"";position:absolute;left:7px;right:7px;top:5px;height:13px;border:2px solid #594b70;border-radius:2px;background:repeating-linear-gradient(90deg,#171326 0 3px,#302947 3px 5px);box-shadow:inset 0 0 0 1px #ffe66d}
+#page-peel-corner::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:3px;background:repeating-linear-gradient(90deg,#171326 0 3px,#ffe66d 3px 5px);opacity:.9}
+#page-peel-corner:hover{transform:translateY(-2px) rotate(-2deg);filter:brightness(1.12);opacity:1}
+#page-peel-corner:focus-visible{outline:2px solid #fff36a;outline-offset:3px}
+#arcade-world{position:fixed;inset:0;z-index:10000;display:none;overflow:auto;background:#171326;color:#fff8e9}
+#arcade-world.active{display:flex;align-items:center;justify-content:center}
+#arcade-screen{width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(12px,3vw,34px);background:radial-gradient(circle at 50% 30%,#49305f 0,transparent 48%),repeating-linear-gradient(0deg,#ffffff08 0 2px,transparent 2px 5px),#171326}
+#arcade-header{position:absolute;top:clamp(10px,1.5vw,18px);right:clamp(12px,2vw,24px);z-index:2;display:inline-flex;align-items:center;margin:0;padding:4px 9px;background:linear-gradient(180deg,#fff2cf,#e8d6a8);border:2px solid #7c668d;border-radius:3px;box-shadow:2px 3px 0 #090711, inset 0 0 0 1px #fff9e8;color:#39264b;font:900 clamp(9px,1.15vw,12px) monospace;letter-spacing:.04em;text-shadow:none;transform:rotate(1deg)}
+#arcade-frame{width:min(100%,1000px);min-height:min(76vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;padding:clamp(18px,3.5vw,40px);border:clamp(8px,1.4vw,15px) ridge #a98bff;border-radius:28px;background:linear-gradient(145deg,#51436a 0%,#302947 35%,#171326 100%);box-shadow:inset 0 0 0 4px #171326,inset 0 0 24px #0009,0 0 0 5px #ff70b7,0 0 34px #ff70b766,12px 15px 0 #090711;}
+#meat-game-name{width:100%;margin:0 0 10px;text-align:center;color:#72f1e8;font:900 clamp(13px,2.2vw,21px) monospace;letter-spacing:.12em;text-shadow:2px 2px #090711}#meat-title{margin:0;text-align:center;color:#ffe66d;font:900 clamp(20px,4vw,38px)/1.35 monospace;text-shadow:3px 3px #8b3268}
+#meat-status{margin:8px 0;text-align:center;color:#72f1e8;font-weight:900;font-size:clamp(13px,2vw,18px)}
+#meat-playfield{width:100%;flex:1;min-height:250px;margin:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;border:clamp(7px,1.2vw,12px) ridge #8c83a8;border-radius:12px;background:radial-gradient(ellipse at center,#34264c,#090711 75%);box-shadow:inset 0 0 0 3px #090711,inset 0 0 42px #000,0 5px 0 #100c1a;}
+
+#meat-target{width:min(42vw,340px);height:min(34vw,260px);min-width:170px;min-height:140px;margin:22px auto 8px;display:grid;place-items:center;border:5px solid #ffe66d;border-radius:10px;background:linear-gradient(145deg,#59405e,#21172e);cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 8px 0 #8b3268,0 0 25px #ff70b766;transition:transform .06s}#meat-target img{width:88%;height:88%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+#meat-target:active{transform:translateY(6px) scale(.96);box-shadow:0 2px 0 #8b3268}
+#meat-hud{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin:8px 0;color:#fff8e9;font:900 clamp(17px,3vw,26px) monospace}
+#meat-hud strong{color:#ffe66d;font-size:1.25em}
+#meat-action,#arcade-return{min-width:190px;padding:13px 22px;margin:8px;border:3px solid #fff8e9;border-radius:5px;background:#ff70b7;color:#171326;font:900 clamp(15px,2vw,19px) monospace;box-shadow:0 5px 0 #8b3268;cursor:pointer}
+#meat-action:hover,#arcade-return:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.16);box-shadow:0 9px 0 #8b3268,0 0 18px #ff70b799}#meat-action:focus-visible,#arcade-return:focus-visible{outline:4px solid #72f1e8;outline-offset:5px}#meat-action:active,#arcade-return:active{transform:translateY(4px);box-shadow:0 1px 0 #8b3268}
+#arcade-result{min-height:30px;text-align:center;color:#72f1e8;font-weight:900;font-size:clamp(14px,2vw,20px)}
+#arcade-return[hidden],#meat-action[hidden]{display:none}
+@media(max-width:560px){#arcade-frame{min-height:82vh;padding:12px}#meat-playfield{min-height:260px}#arcade-header{margin-bottom:8px}}
 
 </style>
 </head>
@@ -1035,14 +1026,7 @@ footer {
 
     <footer>
       <div class="footer-title">ヘンテコミニゲーム集</div>
-      <button id="arcade-stairs" type="button" aria-label="ひみつのゲームセンターへ">
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path fill="#080713" d="M1 13h14v2H1zM2 10h3v3H2zM5 7h3v6H5zM8 4h3v9H8zM11 1h3v12h-3z"/>
-          <path fill="#65fff0" d="M2 10h3v1H2zM5 7h3v1H5zM8 4h3v1H8zM11 1h3v1h-3z"/>
-          <path fill="#ff65c7" d="M2 12h3v1H2zM5 9h3v1H5zM8 6h3v1H8zM11 3h3v1h-3z"/>
-          <path fill="#fff36a" d="M1 13h14v1H1z"/>
-        </svg>
-      </button>
+      <button id="page-peel-corner" type="button" aria-label="ゲームカセットを押してミートスープを遊ぶ"></button>
     </footer>
   </div>
   <script>
@@ -1195,12 +1179,42 @@ footer {
   </script>
 
 
+  <div id="arcade-world" aria-label="ミートスープゲーム">
+    <main id="arcade-screen">
+      <section id="arcade-frame" role="dialog" aria-modal="true" aria-labelledby="meat-title">
+        <div id="arcade-header"><span>PLAYER：ODE</span></div>
+        <div id="meat-game-name">MeatSoupGame</div>
+        <h1 id="meat-title">俺による俺のための<br>俺のミートスープ</h1>
+        <p id="meat-status">スタートを押してね！ 5秒間で肉をたくさんクリック！</p>
+        <div id="meat-playfield">
+          <div id="meat-target" role="button" tabindex="0" aria-label="肉をクリック"><img src="./meat.png" alt="肉" draggable="false"></div>
+          <div id="meat-hud"><span>TIME <strong id="meat-time">5</strong></span><span>HIT <strong id="meat-count">0</strong></span></div>
+        </div>
+        <div id="arcade-result"></div>
+        <div><button id="meat-action" type="button">GAME START</button><button id="arcade-return" type="button" hidden>ヘンテコサイトに戻る</button></div>
+      </section>
+    </main>
+  </div>
   <script>
-    // フッター右下の階段から、ひみつのゲームセンターへ移動します。
-    document.getElementById('arcade-stairs')?.addEventListener('click', () => {
-      window.location.href = './arcade/';
-    });
+    const enterButton=document.getElementById('page-peel-corner');
+    const world=document.getElementById('arcade-world');
+    const target=document.getElementById('meat-target');
+    const action=document.getElementById('meat-action');
+    const returnButton=document.getElementById('arcade-return');
+    const timeEl=document.getElementById('meat-time');
+    const countEl=document.getElementById('meat-count');
+    const statusEl=document.getElementById('meat-status');
+    const resultEl=document.getElementById('arcade-result');
+    let started=false,count=0,timer=null,endAt=0;
+    function enterGame(){world.classList.add('active');document.body.style.overflow='hidden';resetGame();}
+    enterButton.addEventListener('click',enterGame);
+    function resetGame(){clearInterval(timer);started=false;count=0;countEl.textContent='0';timeEl.textContent='5';statusEl.textContent='スタートを押してね！ 5秒間で肉をたくさんクリック！';resultEl.textContent='';action.hidden=false;action.textContent='GAME START';returnButton.hidden=true;}
+    function finishGame(){clearInterval(timer);started=false;timeEl.textContent='0';statusEl.textContent='TIME UP!!';resultEl.textContent=`${count} HIT!!　${count>=40?'肉の神様！':count>=12?'いい感じの肉愛！':'まだまだ肉が足りない！'}`;action.hidden=false;action.textContent='もう一回あそぶ';returnButton.hidden=false;}
+    action.addEventListener('click',()=>{if(started)return;count=0;countEl.textContent='0';timeEl.textContent='5';resultEl.textContent='';started=true;action.hidden=true;returnButton.hidden=true;statusEl.textContent='いけー！！ 肉を連打！！';endAt=performance.now()+5000;timer=setInterval(()=>{const left=Math.max(0,(endAt-performance.now())/1000);timeEl.textContent=left.toFixed(1);if(left<=0)finishGame();},30);});
+    function tapMeat(){if(!started)return;count++;countEl.textContent=String(count);target.style.transform=count%2===0?'scale(1.04) rotate(1deg)':'scale(.97) rotate(-1deg)';setTimeout(()=>target.style.transform='',70);statusEl.textContent=['うれしい！！','もっと！！','最高のお肉！！','スープになりたい！！'][count%4];}
+    target.addEventListener('click',tapMeat);target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapMeat();}});
+    returnButton.addEventListener('click',()=>{world.classList.remove('active');document.body.style.overflow='';resetGame();});
+    window.addEventListener('keydown',e=>{if(e.key==='Escape'&&world.classList.contains('active')){world.classList.remove('active');document.body.style.overflow='';resetGame();}});
   </script>
-
 </body>
 </html>
