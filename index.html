@@ -806,9 +806,9 @@
 #arcade-screen{box-sizing:border-box;min-height:100svh;padding:clamp(10px,2vw,22px);overflow:auto}
 #arcade-frame{box-sizing:border-box;width:min(92vw,900px);min-height:min(70svh,680px);max-height:calc(100svh - 36px);padding:clamp(14px,2.4vw,28px);gap:clamp(5px,1vh,10px);overflow:auto}
 #meat-playfield{box-sizing:border-box;min-height:0;height:clamp(230px,40vh,390px);flex:none;margin:8px 0}
-#meat-target{width:min(32vw,280px);height:min(25vh,210px);min-width:145px;min-height:120px;margin:10px auto 6px}
+#meat-target{width:min(32vw,280px);height:min(25vh,210px);min-width:145px;min-height:120px;margin:0 auto 16px;position:relative;top:-8px}
 #meat-hud{margin:5px 0}
-@media(max-width:560px){#arcade-frame{width:94vw;max-height:calc(100svh - 20px);min-height:0;padding:12px}#meat-playfield{height:clamp(210px,38vh,300px)}#meat-target{width:min(58vw,230px);height:min(22vh,170px);min-width:130px;min-height:110px}}
+@media(max-width:560px){#arcade-frame{width:94vw;max-height:calc(100svh - 20px);min-height:0;padding:12px}#meat-playfield{height:clamp(210px,38vh,300px)}#meat-target{width:min(58vw,230px);height:min(22vh,170px);min-width:130px;min-height:110px;top:-6px;margin-bottom:14px}}
 
 </style>
 </head>
@@ -1220,7 +1220,7 @@
     function resetGame(){clearInterval(timer);started=false;count=0;countEl.textContent='0';timeEl.textContent='5';statusEl.textContent='スタートを押してね！ 5秒間で肉をたくさんクリック！';resultEl.textContent='';action.hidden=false;action.textContent='GAME START';returnButton.hidden=true;}
     function finishGame(){clearInterval(timer);started=false;timeEl.textContent='0';statusEl.textContent='TIME UP!!';resultEl.textContent=`${count} HIT!!　${count>=40?'肉の神様！':count>=12?'いい感じの肉愛！':'まだまだ肉が足りない！'}`;action.hidden=false;action.textContent='もう一回あそぶ';returnButton.hidden=false;}
     action.addEventListener('click',()=>{if(started)return;count=0;countEl.textContent='0';timeEl.textContent='5';resultEl.textContent='';started=true;action.hidden=true;returnButton.hidden=true;statusEl.textContent='いけー！！ 肉を連打！！';endAt=performance.now()+5000;timer=setInterval(()=>{const left=Math.max(0,(endAt-performance.now())/1000);timeEl.textContent=left.toFixed(1);if(left<=0)finishGame();},30);});
-    function tapMeat(){if(!started)return;count++;countEl.textContent=String(count);target.style.transform=count%2===0?'scale(1.04) rotate(1deg)':'scale(.97) rotate(-1deg)';setTimeout(()=>target.style.transform='',70);statusEl.textContent=['うれしい！！','もっと！！','最高のお肉になるーー！！','最高の自給自足！！','俺は最高の食材！！','うまいスープへ！！'][count%4];}
+    function tapMeat(){if(!started)return;count++;countEl.textContent=String(count);target.style.transform=count%2===0?'scale(1.04) rotate(1deg)':'scale(.97) rotate(-1deg)';setTimeout(()=>target.style.transform='',70);statusEl.textContent=['うれしい！！','もっと！！','最高のお肉！！','スープになりたい！！'][count%4];}
     target.addEventListener('click',tapMeat);target.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapMeat();}});
     returnButton.addEventListener('click',()=>{world.classList.remove('active');document.body.style.overflow='';resetGame();});
     window.addEventListener('keydown',e=>{if(e.key==='Escape'&&world.classList.contains('active')){world.classList.remove('active');document.body.style.overflow='';resetGame();}});
